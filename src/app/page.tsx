@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Masthead from "@/components/Masthead";
-import { projects, papers, media } from "@/lib/projectData";
+import { projects, papers, media, stanfordProjects } from "@/lib/projectData";
 
 const EMAIL = "vanshg [at] stanford [dot] edu";
 const GITHUB = "https://github.com/Vvg1105";
@@ -100,6 +100,16 @@ export default function Page() {
           </ul>
         </>
       )}
+
+      <h2>Stanford projects</h2>
+      <ul>
+        {stanfordProjects.map((p) => (
+          <li key={p.reportUrl}>
+            <Link href="/stanford">{p.name}</Link>
+            <span className="note"> — {p.course}</span>
+          </li>
+        ))}
+      </ul>
 
       <h2>Papers</h2>
       <ul>

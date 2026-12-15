@@ -135,6 +135,19 @@ li .note {
   margin-right: 0.9rem;
 }
 
+.course {
+  margin-bottom: 2.75rem;
+}
+
+.course h2 {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
+.course .meta {
+  margin-bottom: 0.9rem;
+}
+
 .muted {
   color: var(--muted);
 }
