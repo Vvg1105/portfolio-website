@@ -255,4 +255,13 @@ export const stanfordProjects: CourseProject[] = [
     reportUrl: "/ldo-report.pdf",
     reportLabel: "Report (PDF)",
   },
+  {
+    name: "Oxygen and VEGF Delivery for Ischemic Myocardium",
+    course: "BIOE 260 — Tissue Engineering",
+    date: "Dec 2026",
+    blurb:
+      "Engineered tissues die in the window between implantation and vascularization: cells cannot survive more than 100–200 µm from a blood vessel, and new vessels take days to weeks to arrive. Our proposal co-delivers oxygen and VEGF from a single MMP-responsive core-shell microparticle suspended in an injectable fibrin scaffold, so the construct releases where the tissue is actually damaged and bridges the gap until host vasculature takes over. With Jasmine Lewitton and Arin Vansomphone.",
+    reportUrl: "/bioe260-proposal.pdf",
+    reportLabel: "Proposal (PDF)",
+  },
 ];
