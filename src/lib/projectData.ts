@@ -140,6 +140,57 @@ Working on it surfaced a deeper problem than the one I set out to solve. Kenya's
     images: [],
   },
   {
+    slug: "ldo",
+    name: "5 V to 3.3 V LDO Regulator",
+    tagline: "A low-dropout regulator designed down to the last microamp",
+    summary: "A low-dropout regulator designed down to the last microamp",
+    body: "",
+    sections: [
+      {
+        text: "A low-dropout regulator takes a noisy supply and holds a clean, fixed voltage beneath it. Every implant I work on needs one. This was my final project for EE114/214A: a 5 V to 3.3 V LDO in a 0.35 µm process, scored by a figure of merit that trades power-supply rejection, quiescent current, load regulation, transient response, and silicon area against each other — so you cannot win on any single axis.",
+        figure: {
+          src: "/ldo-schematic.png",
+          alt: "Schematic of the LDO regulator with transistor sizes annotated",
+          width: 1160,
+          height: 730,
+          wide: true,
+          caption: "The final circuit. W/L in µm, values from HSPICE at 1 mA load.",
+        },
+      },
+      {
+        text: "The error amplifier is an NMOS-input telescopic cascode. It gets 113 dB of DC loop gain from 18.8 µA of tail current, which puts load regulation at 0.012 mV/mA — close to the floor the scoring rule allows.\n\nThere is no voltage reference. A stack of four diode-connected devices across the input sets 1.44 µA and generates the cascade bias rails, mirrored 13:1. Dropping the reference took quiescent current to 36.8 µA against a 500 µA budget.",
+      },
+      {
+        text: "The idea the design turns on is removing the Miller capacitor entirely. Instead of compensating from the pass gate to the output, two capacitors tie into the cascode sources: one pulls the gate up when the output rises, limiting overshoot, the other pulls it down when the output falls, limiting droop.\n\nBecause the gate is no longer tied to the output, high-frequency supply noise stops riding straight through. That one change took PSRR at 1 MHz from 12.4 to 16.6 dB on the same amplifier, for no extra current, and the design still holds 112° of phase margin.",
+        figure: {
+          src: "/ldo-pssr.png",
+          alt: "Power supply rejection ratio versus frequency at both load currents",
+          width: 910,
+          height: 681,
+          caption: "PSRR across frequency at both loads. 1 MHz was the hardest spec to move.",
+        },
+      },
+      {
+        text: "Searching the design space in HSPICE alone would have been too slow, so I built a level-1 ngspice stand-in of the whole regulator and calibrated it against each HSPICE run. Ideas got screened there by sensitivity, random, and grid search, and only survivors went to the real simulator — 13 sweeps in all.\n\nThat took the figure of merit from 92.9 dB to 123.7 dB. The stand-in was never trustworthy on its own: its transient results drifted by up to 0.1 V, so every change had to be confirmed in HSPICE before I kept it.",
+        figure: {
+          src: "/ldo-loadstep.png",
+          alt: "Transient response to a 1 to 10 to 1 mA load step",
+          width: 1023,
+          height: 676,
+          caption: "Load step, 1→10→1 mA with 12.5 ns edges. Droop 627 mV, overshoot 599 mV.",
+        },
+      },
+      {
+        text: "Every spec passes, most of them by a wide margin: output 3.300 V, phase margin 112°, quiescent current 36.8 µA against 500 allowed, load regulation 0.012 mV/mA against 1, PSRR 74 dB at 1 kHz.\n\nThe more interesting result is what happens near the optimum. Once the design was close, every gain in one term cost roughly the same in another — less tail current bought lower quiescent draw but worse rejection, bigger capacitors helped the transient but cost both rejection and area. The last several sweeps landed within half a decibel of each other.",
+      },
+    ],
+    tech: ["HSPICE", "Analog IC design", "ngspice", "Python", "MATLAB", "CircuiTikZ"],
+    date: "Dec 2026",
+    hasPage: true,
+    links: [{ label: "Report (PDF)", url: "/ldo-report.pdf" }],
+    images: [],
+  },
+  {
     slug: "maestro",
     name: "Maestro",
     tagline: "Turns a broom into a playable guitar",
