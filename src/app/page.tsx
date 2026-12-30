@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Masthead from "@/components/Masthead";
 import { projects, papers, media, stanfordProjects } from "@/lib/projectData";
+import { currentQuarter } from "@/lib/coursework";
 
 const EMAIL = "vanshg [at] stanford [dot] edu";
 const GITHUB = "https://github.com/Vvg1105";
@@ -110,6 +111,20 @@ export default function Page() {
           </li>
         ))}
       </ul>
+
+      <h2>Coursework</h2>
+      <p>This quarter ({currentQuarter.term}):</p>
+      <ul>
+        {currentQuarter.courses.map((c) => (
+          <li key={c.code}>
+            {c.title}
+            <span className="note"> — <span className="code">{c.code}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <Link href="/stanford#coursework">All coursework</Link>
+      </p>
 
       <h2>Papers</h2>
       <ul>

@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Masthead from "@/components/Masthead";
 import { stanfordProjects } from "@/lib/projectData";
+import { currentQuarter, pastCourses } from "@/lib/coursework";
 
 export const metadata: Metadata = {
-  title: "Stanford projects — Vansh Gadhia",
-  description: "Coursework projects from Stanford, with reports.",
+  title: "Stanford — Vansh Gadhia",
+  description: "Projects from Stanford classes, with reports, and coursework.",
 };
+
+const courseGroups = [
+  { area: `This quarter (${currentQuarter.term})`, courses: currentQuarter.courses },
+  ...pastCourses,
+];
 
 export default function StanfordPage() {
   return (
@@ -35,6 +41,23 @@ export default function StanfordPage() {
           </p>
         </section>
       ))}
+
+      <section id="coursework" className="coursework">
+        <h2>Coursework</h2>
+        {courseGroups.map((group) => (
+          <div key={group.area}>
+            <h3>{group.area}</h3>
+            <ul>
+              {group.courses.map((c) => (
+                <li key={c.code}>
+                  {c.title}
+                  <span className="note"> — <span className="code">{c.code}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
     </main>
   );
 }

@@ -109,6 +109,11 @@ li .note {
   color: var(--muted);
 }
 
+/* Keep a course code like "EE 114" on one line. */
+li .code {
+  white-space: nowrap;
+}
+
 /* Inline row of social links, middot-separated. */
 .links {
   display: flex;
@@ -146,6 +151,26 @@ li .note {
 
 .course .meta {
   margin-bottom: 0.9rem;
+}
+
+.coursework {
+  scroll-margin-top: 2rem;
+}
+
+/* Matches the page heading, which this section sits alongside. */
+.coursework h2 {
+  font-size: 1.6rem;
+  margin: 4rem 0 1.5rem;
+}
+
+.coursework h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.coursework li {
+  margin-bottom: 0.3rem;
 }
 
 .muted {
