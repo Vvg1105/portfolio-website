@@ -154,7 +154,7 @@ It also coaches. When you stop playing, two models run in parallel: Qwen2.5-VL r
 The whole system runs in real time — a Python WebSocket server streaming webcam frames to a browser front end, with the models on an ASUS GX10. The hard constraint was latency: for a strum to feel musical it has to be instant, which mattered far more than model size.
     `.trim(),
     tech: ["Python", "TypeScript", "MediaPipe", "OpenCV", "WebSockets", "Qwen2.5-VL", "Suno API", "iOS"],
-    date: "Feb 2025",
+    date: "Feb 2026",
     hasPage: true,
     links: [
       { label: "GitHub", url: "https://github.com/Vvg1105/maestro-treehacks" },
